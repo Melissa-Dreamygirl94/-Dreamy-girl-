@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamy Girl</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Tahoma,sans-serif;
+ color:white;text-align:center;
+ background:linear-gradient(145deg,#111b52,#55408c,#e18bbd);
+}
+header{padding:18px;font-size:25px;font-weight:bold}
+#game{
+ max-width:520px;margin:12px auto;padding:20px;
+ border:2px solid #ffffff70;border-radius:25px;
+ background:#161b4c88;box-shadow:0 0 30px #e6a9ff55;
+}
+#scene{
+ font-size:90px;padding:24px 5px;
+ background:linear-gradient(140deg,#4c68a8,#bd83c7);
+ border-radius:20px;margin-bottom:18px;
+}
+h2{color:#ffe0ff}
+p{line-height:2;font-size:16px}
+button{
+ display:block;width:100%;margin:12px 0;padding:15px;
+ border:1px solid #fff9;border-radius:16px;
+ background:linear-gradient(90deg,#ed9ccf,#8d9ff6);
+ color:#291d55;font-size:16px;font-weight:bold;
+}
+button:active{transform:scale(.97)}
+#progress{color:#ffe0a8;font-size:13px}
+</style>
+</head>
+<body>
+<header>✨ DREAMY GIRL ✨</header>
+<div id="game">
+<div id="progress">مرحله ۱ از ۶</div>
+<div id="scene">👸🏻💎</div>
+<h2 id="title">ماجراجویی ملیسا</h2>
+<p id="story">شاهزاده ملیسا با لباس بلند سلطنتی صورتی و آبی، وارد سرزمین جادو شده است. او باید راز قصرهای جادویی را کشف کند!</p>
+<div id="choices"></div>
+</div>
+<script>
+let step=0,crystal=0;
+const scenes=[
+{
+emoji:"👸🏻🌊",
+title:"آبشار جادویی",
+story:"ملیسا به آبشاری درخشان می‌رسد. یک بلور آبی در میان آب‌ها می‌درخشد. چه کار کند؟",
+choices:["لمس کردن بلور آبی","بازگشت به قصر"],
+next:[1,1]
+},
+{
+emoji:"💎✨",
+title:"معمای بلور",
+story:"برای باز شدن دروازه باید رنگ‌ها را به ترتیب درست انتخاب کنی: آبی، صورتی، صورتی!",
+choices:["🔵 آبی","🩷 صورتی","🟣 بنفش"],
+puzzle:true
+},
+{
+emoji:"👑🏰",
+title:"اتاق مخفی قصر",
+story:"در اتاق مخفی، ملیسا یک صندوق قدیمی پیدا می‌کند. تاج گمشده درون آن پنهان شده است.",
+choices:["باز کردن صندوق","بررسی سنگ آبی تاج"],
+next:[3,3]
+},
+{
+emoji:"❄️🏰",
+title:"قصر یخی",
+story:"ملیسا وارد قصر یخی می‌شود و ملکه برفی را می‌بیند. ملکه به کمک نیاز دارد.",
+choices:["کمک به ملکه برفی","پرسیدن راز قصر"],
+next:[4,4]
+},
+{
+emoji:"🧚🏻‍♀️💙",
+title:"شهر جادویی پری‌ها",
+story:"ملیسا به شهر پری‌ها می‌رسد. پری آبی غمگین است و جادوی شهرش را از دست داده است. ملیسا چه تصمیمی می‌گیرد؟",
+choices:["کمک به پری آبی","صحبت با پری آبی"],
+next:[5,5]
+},
+{
+emoji:"🧚🏻‍♀️💙✨",
+title:"پایان جادویی!",
+story:"ملیسا با مهربانی به پری آبی کمک می‌کند. نور آبی در تمام شهر پخش می‌شود و گل‌های جادویی شکوفه می‌دهند. پری آبی لبخند می‌زند و به ملیسا یک نشان افتخار می‌دهد. ملیسا قهرمان شهر پری‌ها شد! 💙 پایان Dreamy Girl",
+choices:["شروع دوباره بازی"],
+next:[0]
+}
+];
+function render(){
+let s=scenes[step];
+document.getElementById("progress").textContent=
+"مرحله "+(step+1)+" از ۶";
+document.getElementById("scene").textContent=s.emoji;
+document.getElementById("title").textContent=s.title;
+document.getElementById("story").textContent=s.story;
+let c=document.getElementById("choices");
+c.innerHTML="";
+s.choices.forEach((v,i)=>{
+let b=document.createElement("button");
+b.textContent=v;
+b.onclick=()=>{
+if(s.puzzle){
+let correct=[0,1,1];
+if(i!==correct[crystal]){
+crystal=0;
+document.getElementById("story").textContent=
+"اشتباه شد! دوباره از اول امتحان کن. 💎";
+return;
+}
+crystal++;
+if(crystal<3){
+document.getElementById("story").textContent=
+"آفرین! درست بود. رنگ بعدی را انتخاب کن. 💗";
+return;
+}
+crystal=0;
+}
+step=s.next[i];
+render();
+};
+c.appendChild(b);
+});
+}
+render();
+</script>
+</body>
+</html>
